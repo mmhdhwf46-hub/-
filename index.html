@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احمد ال عامر - الملف الشخصي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0c0c1e 0%, #1a1a3e 50%, #2d2d5f 100%);
+        min-height: 100vh;
+        color: #ffffff;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* خلفية النجوم المتحركة */
+    .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0.3; }
+        100% { opacity: 1; }
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border-radius: 30px;
+        padding: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease;
+    }
+
+    .profile-img:hover {
+        transform: scale(1.1);
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #64b5f6, #90caf9, #e1f5fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        margin-bottom: 20px;
+    }
+
+    .sections {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .section {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .section:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        text-align: center;
+        background: linear-gradient(45deg, #ffb74d, #ffcc02, #fff9c4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+    }
+
+    .social-btn {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        margin: 15px 0;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        text-decoration: none;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .social-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: right 0.6s;
+    }
+
+    .social-btn:hover::before {
+        right: 100%;
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        margin-left: 15px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .social-icon-modern {
+        width: 50px;
+        height: 50px;
+        margin-left: 15px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .social-icon-modern::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+        border-radius: 15px;
+    }
+
+    .facebook-bg {
+        background: linear-gradient(135deg, #1877f2, #42a5f5);
+    }
+
+    .instagram-bg {
+        background: linear-gradient(135deg, #e4405f, #f77737, #fccc63);
+    }
+
+    .snapchat-bg {
+        background: linear-gradient(135deg, #fffc00, #fff700);
+    }
+
+    .whatsapp-bg {
+        background: linear-gradient(135deg, #25d366, #4caf50);
+    }
+
+    .telegram-bg {
+        background: linear-gradient(135deg, #0088cc, #29b6f6);
+    }
+
+    .info-bg {
+        background: linear-gradient(135deg, #64b5f6, #2196f3);
+    }
+
+    .location-bg {
+        background: linear-gradient(135deg, #90caf9, #42a5f5);
+    }
+
+    .status-bg {
+        background: linear-gradient(135deg, #4caf50, #66bb6a);
+    }
+
+    .developer-bg {
+        background: linear-gradient(135deg, #ff6b6b, #ff8a65, #ffab40);
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .social-icon-modern:hover {
+        transform: scale(1.05) rotate(5deg);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-info {
+        flex: 1;
+    }
+
+    .social-name {
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+
+    .social-handle {
+        opacity: 0.7;
+        font-size: 0.9rem;
+    }
+
+    /* ألوان مخصصة لكل منصة */
+    .facebook {
+        border-right: 4px solid #1877f2;
+    }
+
+    .whatsapp {
+        border-right: 4px solid #25d366;
+    }
+
+    .snapchat {
+        border-right: 4px solid #fffc00;
+    }
+
+    .telegram {
+        border-right: 4px solid #0088cc;
+    }
+
+    .instagram {
+        border-right: 4px solid #e4405f;
+    }
+
+    .designer {
+        border-right: 4px solid #ff6b6b;
+    }
+
+    .service-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .service-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .service-text {
+        font-weight: bold;
+        color: #ffffff;
+    }
+
+    /* توقيع المطور */
+    .developer-signature {
+        text-align: center;
+        margin-top: 40px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .developer-signature:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(100, 181, 246, 0.2);
+    }
+
+    .developer-signature a:hover {
+        color: #90caf9 !important;
+        text-shadow: 0 0 10px rgba(100, 181, 246, 0.3);
+    }
+
+    /* تأثيرات إضافية */
+    .floating {
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(100, 181, 246, 0.7); }
+        70% { box-shadow: 0 0 0 20px rgba(100, 181, 246, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(100, 181, 246, 0); }
+    }
+
+    /* تحسينات للموبايل */
+    @media (max-width: 768px) {
+        .main-title {
+            font-size: 2rem;
+        }
+        
+        .sections {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .social-btn {
+            padding: 12px 15px;
+        }
+    }
+
+    /* تأثير التموج */
+    .ripple {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ripple:after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+        background-repeat: no-repeat;
+        background-position: 50%;
+        transform: scale(10, 10);
+        opacity: 0;
+        transition: transform .5s, opacity 1s;
+    }
+
+    .ripple:active:after {
+        transform: scale(0, 0);
+        opacity: .3;
+        transition: 0s;
+    }
+</style>
+
+</head>
+<body>
+    <div class="stars"></div><div class="container">
+    <div class="header floating pulse">
+        <img src="https://f.top4top.io/s_3548qs8520.jpg" alt="احمد ال عامر" class="profile-img">
+        <h1 class="main-title">احمد ال عامر</h1>
+        <p class="subtitle">مرحباً بكم في عالمي الرقمي ✨</p>
+    </div>
+
+    <div class="sections">
+        <!-- القسم الأول: وسائل التواصل الرئيسية -->
+        <div class="section floating">
+            <h2 class="section-title">🌟 التواصل الاجتماعي</h2>
+            
+            <a href="https://www.facebook.com/share/1BMdoYnLgH/?mibextid=wwXIfr" class="social-btn facebook ripple" target="_blank">
+                <div class="social-icon-modern facebook-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">فيسبوك</div>
+                    <div class="social-handle">احمد ال عامر</div>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/nj4_lb?igsh=MXByc2Y3ajVlazVsZg==" class="social-btn instagram ripple" target="_blank">
+                <div class="social-icon-modern instagram-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">إنستغرام</div>
+                    <div class="social-handle">@nj4_lb</div>
+                </div>
+            </a>
+
+            <a href="https://www.snapchat.com/add/ab_algbore" class="social-btn snapchat ripple" target="_blank">
+                <div class="social-icon-modern snapchat-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="black">
+                        <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.098.119.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-12C24.007 5.367 18.641.001 12.017.001z"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">سناب شات</div>
+                    <div class="social-handle">@ab_algbore</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- القسم الثاني: التواصل المباشر -->
+        <div class="section floating">
+            <h2 class="section-title">💬 التواصل المباشر</h2>
+            
+            <a href="https://wa.me/9647708754820" class="social-btn whatsapp ripple" target="_blank">
+                <div class="social-icon-modern whatsapp-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.485 3.488"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">واتساب</div>
+                    <div class="social-handle">+964 770 875 4820</div>
+                </div>
+            </a>
+
+            <a href="https://t.me/+9647708754820" class="social-btn telegram ripple" target="_blank">
+                <div class="social-icon-modern telegram-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="m9.417 15.181-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931L23.93 3.821l.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693L18.953 5.78c.595-.394 1.136-.176.691.218"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">تليجرام</div>
+                    <div class="social-handle">+964 770 875 4820</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- القسم الثالث: معلومات إضافية -->
+        <div class="section floating">
+            <h2 class="section-title">🎯 معلومات التواصل</h2>
+            
+            <div class="social-btn" style="cursor: default; border-right: 4px solid #64b5f6;">
+                <div class="social-icon-modern info-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">الهاتف الرئيسي</div>
+                    <div class="social-handle">+964 770 875 4820</div>
+                </div>
+            </div>
+
+            <div class="social-btn" style="cursor: default; border-right: 4px solid #90caf9;">
+                <div class="social-icon-modern location-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">الموقع</div>
+                    <div class="social-handle">العراق 🇮🇶</div>
+                </div>
+            </div>
+
+            <div class="social-btn" style="cursor: default; border-right: 4px solid #e1f5fe;">
+                <div class="social-icon-modern status-bg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </div>
+                <div class="social-info">
+                    <div class="social-name">الحالة</div>
+                    <div class="social-handle">مت</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- توقيع المطور + زر المصمم المضاف -->
+    <div class="developer-signature">
+        <p>تصميم وبناء بواسطة فريق المُبدع</p>
+
+        <!-- زر "المصمم" الذي يفتح واتساب صاحبك مع رسالة جاهزة -->
+        <a href="https://wa.me/9647702021548?text=%D8%B5%D9%85%D9%85%20%D9%84%D9%8A%20%D9%87%D9%88%D9%8A%D8%A9%20%D9%85%D9%88%D8%AD%D8%AF%D8%A9" class="social-btn designer ripple" target="_blank" rel="noopener noreferrer">
+            <div class="social-icon-modern developer-bg">
+                <!-- أيقونة قلم بسيطة -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+                </svg>
+            </div>
+            <div class="social-info">
+                <div class="social-name">المصمم</div>
+                <div class="social-handle">+964 770 202 1548</div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    // إنشاء نجوم عشوائية خلفية
+    const starsContainer = document.querySelector('.stars');
+    for (let i = 0; i < 80; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.opacity = Math.random();
+        s.style.transform = `scale(${Math.random() * 1.5})`;
+        s.style.animationDelay = Math.random() * 2 + 's';
+        starsContainer.appendChild(s);
+    }
+</script>
+
+</body>
+</html>
